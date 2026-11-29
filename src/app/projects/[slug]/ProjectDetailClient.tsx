@@ -40,7 +40,7 @@ export default function ProjectDetailClient({ project }: ProjectDetailClientProp
                     <motion.div variants={itemVariants}>
                         <Link
                             href="/projects"
-                            className="inline-flex items-center gap-2 text-sm font-medium text-neutral-500 hover:text-brand-cyan transition-colors mb-16 group"
+                            className="inline-flex items-center gap-2 text-sm text-ink-muted hover:text-ink transition-colors mb-16 group"
                         >
                             <ArrowLeft
                                 size={16}
@@ -59,7 +59,7 @@ export default function ProjectDetailClient({ project }: ProjectDetailClientProp
                             {categoryLabels[project.category]}
                         </span>
                         <span className="flex items-center gap-2 px-4 py-1.5 text-xs font-medium bg-brand-surface border border-brand-border text-neutral-400 rounded-full">
-                            <span className="w-1.5 h-1.5 rounded-full bg-brand-cyan animate-pulse" />
+                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 motion-safe:animate-pulse" />
                             {project.status}
                         </span>
                     </motion.div>
@@ -67,7 +67,7 @@ export default function ProjectDetailClient({ project }: ProjectDetailClientProp
                     {/* Title */}
                     <motion.h1
                         variants={itemVariants}
-                        className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter mb-4"
+                        className="display text-[56px] md:text-[88px] lg:text-[104px] text-ink mb-6"
                     >
                         {project.name}
                     </motion.h1>
@@ -75,7 +75,7 @@ export default function ProjectDetailClient({ project }: ProjectDetailClientProp
                     {/* Subtitle */}
                     <motion.p
                         variants={itemVariants}
-                        className="text-neutral-500 text-lg md:text-xl font-medium mb-10"
+                        className="eyebrow mb-10"
                     >
                         {project.type}
                     </motion.p>
@@ -89,7 +89,7 @@ export default function ProjectDetailClient({ project }: ProjectDetailClientProp
                     {/* Description */}
                     <motion.p
                         variants={itemVariants}
-                        className="text-neutral-300 text-lg md:text-xl leading-relaxed max-w-3xl"
+                        className="text-ink-muted text-lg md:text-xl leading-relaxed max-w-3xl"
                     >
                         {project.description}
                     </motion.p>
@@ -167,7 +167,7 @@ export default function ProjectDetailClient({ project }: ProjectDetailClientProp
                         <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[300px] bg-brand-blue/10 blur-[100px] rounded-full pointer-events-none" />
 
                         <div className="relative z-10">
-                            <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-4">
+                            <h2 className="display text-[40px] md:text-[56px] text-ink mb-4">
                                 Interested in a similar project?
                             </h2>
                             <p className="text-neutral-400 text-lg mb-10 max-w-lg mx-auto">
@@ -176,14 +176,14 @@ export default function ProjectDetailClient({ project }: ProjectDetailClientProp
                             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                                 <Link
                                     href="/#contact"
-                                    className="px-8 py-4 bg-brand-cyan text-brand-dark font-semibold rounded-full hover:bg-white active:scale-[0.98] transition-[background-color,box-shadow,transform] duration-150 flex items-center gap-2 shadow-lg hover:shadow-brand-cyan/20"
+                                    className="px-7 py-3.5 bg-ink text-black font-medium rounded-full hover:bg-white active:scale-[0.97] transition-[background-color,transform] duration-200 flex items-center gap-2"
                                 >
                                     Start a Conversation
                                     <ArrowUpRight size={18} />
                                 </Link>
                                 <Link
                                     href="/projects"
-                                    className="px-8 py-4 bg-transparent border border-neutral-600 text-white hover:border-brand-cyan hover:text-brand-cyan font-medium rounded-full transition-colors duration-150"
+                                    className="px-7 py-3.5 border border-white/15 bg-white/[0.04] text-ink hover:border-white/30 font-medium rounded-full transition-colors duration-200"
                                 >
                                     View All Projects
                                 </Link>

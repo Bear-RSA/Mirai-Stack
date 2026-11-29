@@ -5,8 +5,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Github, Mail, MapPin, ArrowRight } from "lucide-react";
 
 import { EASE_OUT } from "@/lib/motion";
-import TiltCard from "./TiltCard";
 import Reveal from "./Reveal";
+import SplitReveal from "./SplitReveal";
 
 type ApiResponse =
     | { success: true; message?: string }
@@ -110,216 +110,147 @@ export default function Contact() {
         }
     };
 
+    const field =
+        "w-full rounded-2xl border border-white/[0.08] bg-white/[0.03] px-5 py-4 text-[15px] text-ink placeholder:text-ink-faint focus:outline-none focus:border-white/30 focus:bg-white/[0.05] transition-[border-color,background-color] duration-200";
+    const label = "eyebrow pl-1";
+
     return (
-        <section
-            id="contact"
-            className="py-20 sm:py-32 px-4 sm:px-6 bg-brand-dark border-t border-brand-border text-white relative"
-        >
-            <div className="absolute left-0 bottom-0 w-[600px] h-[600px] bg-brand-cyan/5 blur-[120px] rounded-full pointer-events-none -translate-x-1/2 translate-y-1/2" />
-
-            <div className="max-w-7xl mx-auto relative z-10">
-                <div className="flex flex-col lg:flex-row gap-16 lg:gap-24">
-                    {/* Left: Contact Info */}
-                    <Reveal className="lg:w-5/12 flex flex-col justify-between">
-                        <div>
-                            <div className="inline-flex items-center gap-3 px-4 py-2 bg-brand-surface border border-brand-border rounded-full text-brand-cyan text-sm font-semibold tracking-wide uppercase mb-8 shadow-sm">
-                                <span className="w-2 h-2 rounded-full bg-brand-cyan animate-pulse" />
-                                Available for New Projects
-                            </div>
-                            <h2 className="text-4xl sm:text-5xl md:text-7xl font-bold tracking-tight mb-6 sm:mb-8">
-                                Let's build <br />
-                                <span className="text-neutral-500">the future.</span>
-                            </h2>
-                            <p className="text-lg sm:text-xl text-neutral-400 max-w-md mb-8 sm:mb-12 leading-relaxed">
-                                Whether you need a highly scalable SaaS platform, complex automation,
-                                or a dedicated engineering partner, our team is ready to deliver.
-                            </p>
-                        </div>
-
-                        <div className="flex flex-col gap-10">
-                            {/* Contact Methods */}
-                            <div className="flex flex-col gap-6">
-                                <a
-                                    href="mailto:info@miraistack.co.za"
-                                    className="group flex items-center gap-6 p-4 rounded-2xl hover:bg-brand-surface border border-transparent hover:border-brand-border transition-colors w-full"
-                                >
-                                    <div className="w-14 h-14 rounded-full bg-brand-surface border border-brand-border flex items-center justify-center text-neutral-400 group-hover:bg-brand-cyan group-hover:text-brand-dark group-hover:border-brand-cyan transition-colors">
-                                        <Mail size={22} />
-                                    </div>
-                                    <div>
-                                        <p className="text-sm text-neutral-500 font-medium mb-1 uppercase tracking-wider">
-                                            Email Us
-                                        </p>
-                                        <p className="text-xl font-semibold text-neutral-200 group-hover:text-white transition-colors">
-                                            info@miraistack.co.za
-                                        </p>
-                                    </div>
-                                </a>
-
-                                <div className="group flex items-center gap-6 p-4 rounded-2xl hover:bg-brand-surface border border-transparent hover:border-brand-border transition-colors w-full">
-                                    <div className="w-14 h-14 rounded-full bg-brand-surface border border-brand-border flex items-center justify-center text-neutral-400 group-hover:bg-brand-cyan group-hover:text-brand-dark group-hover:border-brand-cyan transition-colors">
-                                        <MapPin size={22} />
-                                    </div>
-                                    <div>
-                                        <p className="text-sm text-neutral-500 font-medium mb-1 uppercase tracking-wider">
-                                            Location
-                                        </p>
-                                        <p className="text-xl font-semibold text-neutral-200 group-hover:text-white transition-colors">
-                                            Durban, South Africa
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div className="flex items-center gap-4 pl-4 pt-4 border-t border-brand-border w-fit">
-                                <a
-                                    href="https://github.com/miraistack"
-                                    target="_blank"
-                                    rel="noreferrer"
-                                    className="p-3 text-neutral-400 hover:text-white hover:bg-brand-surface border border-transparent hover:border-brand-border rounded-xl transition-colors"
-                                >
-                                    <Github size={22} />
-                                </a>
-                            </div>
-                        </div>
+        <section id="contact" className="w-full py-24 sm:py-36 px-5 sm:px-8">
+            <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-16 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
+                {/* Left: intro + details */}
+                <div className="flex flex-col">
+                    <Reveal>
+                        <p className="eyebrow mb-6 flex items-center gap-2">
+                            <span className="relative flex h-2 w-2">
+                                <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60 motion-safe:animate-ping" />
+                                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+                            </span>
+                            Taking on new projects
+                        </p>
                     </Reveal>
+                    <SplitReveal
+                        italicWords={2}
+                        text="Let's build what's next."
+                        className="display text-[48px] sm:text-[72px] lg:text-[88px] text-ink mb-8"
+                    />
+                    <Reveal delay={0.2}>
+                        <p className="max-w-md text-[17px] leading-relaxed text-ink-muted mb-12">
+                            A SaaS platform, an automation, or an engineering partner for the long run. Tell us what
+                            you need and we&apos;ll reply within 24 hours.
+                        </p>
 
-                    {/* Right: Form */}
-                    <Reveal delay={0.1} className="lg:w-7/12 perspective-[1000px]">
-                        <TiltCard
-                            tiltIntensity={5}
-                            className="p-[1px] rounded-[2.5rem] bg-gradient-to-br from-brand-border/80 via-transparent to-brand-border/30 h-full overflow-hidden shadow-2xl shadow-black/80"
-                        >
-                            <form
-                                onSubmit={handleSubmit}
-                                className="relative flex flex-col gap-5 sm:gap-6 bg-brand-surface/95 backdrop-blur-3xl p-6 sm:p-10 md:p-14 rounded-[1.5rem] sm:rounded-[2.5rem] h-full overflow-hidden"
+                        <div className="flex flex-col border-t border-white/[0.07]">
+                            <a
+                                href="mailto:info@miraistack.co.za"
+                                className="group flex items-center justify-between gap-4 border-b border-white/[0.07] py-5"
                             >
-                                <input
-                                    type="text"
-                                    name="companyWebsite"
-                                    className="hidden"
-                                    aria-hidden="true"
-                                    tabIndex={-1}
-                                    autoComplete="off"
-                                />
-
-                                {/* Soft glow behind form */}
-                                <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-brand-blue/10 rounded-full blur-[100px] pointer-events-none -translate-y-1/2 translate-x-1/2" />
-
-                                <h3 className="text-3xl font-bold tracking-tight text-white mb-2 relative z-10">
-                                    Send an Inquiry
-                                </h3>
-                                <p className="text-neutral-400 mb-8 max-w-sm relative z-10">
-                                    We usually respond within 24 hours. Let us know how we can help your business.
-                                </p>
-
-                                <div className="flex flex-col md:flex-row gap-6 mb-2 relative z-10">
-                                    <div className="flex flex-col gap-2 w-full">
-                                        <label
-                                            htmlFor="name"
-                                            className="text-xs font-semibold text-neutral-500 uppercase tracking-wider pl-1"
-                                        >
-                                            Full Name
-                                        </label>
-                                        <input
-                                            type="text"
-                                            id="name"
-                                            name="name"
-                                            required
-                                            placeholder="Bear McCoy"
-                                            className="w-full bg-brand-dark/50 border border-brand-border rounded-xl px-5 py-4 text-neutral-200 placeholder:text-neutral-600 focus:outline-none focus:border-brand-cyan focus:ring-1 focus:ring-brand-cyan transition-[border-color,box-shadow] duration-150"
-                                        />
-                                    </div>
-                                    <div className="flex flex-col gap-2 w-full">
-                                        <label
-                                            htmlFor="company"
-                                            className="text-xs font-semibold text-neutral-500 uppercase tracking-wider pl-1"
-                                        >
-                                            Company
-                                        </label>
-                                        <input
-                                            type="text"
-                                            id="company"
-                                            name="company"
-                                            placeholder="Acme Corp"
-                                            className="w-full bg-brand-dark/50 border border-brand-border rounded-xl px-5 py-4 text-neutral-200 placeholder:text-neutral-600 focus:outline-none focus:border-brand-cyan focus:ring-1 focus:ring-brand-cyan transition-[border-color,box-shadow] duration-150"
-                                        />
-                                    </div>
-                                </div>
-
-                                <div className="flex flex-col gap-2 mb-2 relative z-10">
-                                    <label
-                                        htmlFor="email"
-                                        className="text-xs font-semibold text-neutral-500 uppercase tracking-wider pl-1"
-                                    >
-                                        Work Email
-                                    </label>
-                                    <input
-                                        type="email"
-                                        id="email"
-                                        name="email"
-                                        required
-                                        placeholder="bear@company.com"
-                                        className="w-full bg-brand-dark/50 border border-brand-border rounded-xl px-5 py-4 text-neutral-200 placeholder:text-neutral-600 focus:outline-none focus:border-brand-cyan focus:ring-1 focus:ring-brand-cyan transition-[border-color,box-shadow] duration-150"
-                                    />
-                                </div>
-
-                                <div className="flex flex-col gap-2 relative z-10 mb-4">
-                                    <label
-                                        htmlFor="project"
-                                        className="text-xs font-semibold text-neutral-500 uppercase tracking-wider pl-1"
-                                    >
-                                        Project Details
-                                    </label>
-                                    <textarea
-                                        id="project"
-                                        name="project"
-                                        rows={4}
-                                        required
-                                        minLength={10}
-                                        placeholder="Tell us about your objectives, timeline, or technology stack..."
-                                        className="w-full bg-brand-dark/50 border border-brand-border rounded-xl px-5 py-4 text-neutral-200 placeholder:text-neutral-600 focus:outline-none focus:border-brand-cyan focus:ring-1 focus:ring-brand-cyan transition-[border-color,box-shadow] duration-150 resize-none custom-scrollbar"
-                                    />
-                                </div>
-
-                                <AnimatePresence initial={false}>
-                                    {status !== "idle" && (
-                                        <motion.div
-                                            key={status}
-                                            role="status"
-                                            initial={{ opacity: 0, transform: "translateY(8px)" }}
-                                            animate={{ opacity: 1, transform: "translateY(0px)" }}
-                                            exit={{ opacity: 0, transform: "translateY(8px)", transition: { duration: 0.15, ease: EASE_OUT } }}
-                                            transition={{ duration: 0.2, ease: EASE_OUT }}
-                                            className={`p-4 rounded-xl border relative z-10 ${
-                                                status === "success"
-                                                    ? "bg-brand-cyan/10 border-brand-cyan/20 text-brand-cyan"
-                                                    : "bg-red-400/10 border-red-400/20 text-red-400"
-                                            }`}
-                                        >
-                                            <p className="text-sm font-medium leading-relaxed">
-                                                {status === "success"
-                                                    ? "✓ Message sent. We’ll get back to you shortly."
-                                                    : errorMessage}
-                                            </p>
-                                        </motion.div>
-                                    )}
-                                </AnimatePresence>
-
-                                <button
-                                    type="submit"
-                                    disabled={isSubmitting}
-                                    className="group mt-auto w-full flex items-center justify-center gap-3 bg-white text-brand-dark hover:bg-brand-cyan font-bold text-lg rounded-xl py-5 active:scale-[0.98] transition-[background-color,box-shadow,transform,opacity] duration-150 shadow-[0_0_20px_rgba(255,255,255,0.1)] hover:shadow-[0_0_30px_rgba(68,207,213,0.3)] disabled:opacity-70 relative z-10"
-                                >
-                                    {isSubmitting ? "Sending..." : "Submit Request"}
-                                    {!isSubmitting && (
-                                        <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
-                                    )}
-                                </button>
-                            </form>
-                        </TiltCard>
+                                <span className="flex items-center gap-4">
+                                    <Mail size={18} className="text-ink-muted" />
+                                    <span className="text-[17px] text-ink">info@miraistack.co.za</span>
+                                </span>
+                                <ArrowRight size={18} className="text-ink-muted transition-transform duration-300 group-hover:translate-x-1 group-hover:text-ink" />
+                            </a>
+                            <div className="flex items-center gap-4 border-b border-white/[0.07] py-5">
+                                <MapPin size={18} className="text-ink-muted" />
+                                <span className="text-[17px] text-ink">Durban, South Africa</span>
+                            </div>
+                            <a
+                                href="https://github.com/miraistack"
+                                target="_blank"
+                                rel="noreferrer"
+                                className="group flex items-center justify-between gap-4 border-b border-white/[0.07] py-5"
+                            >
+                                <span className="flex items-center gap-4">
+                                    <Github size={18} className="text-ink-muted" />
+                                    <span className="text-[17px] text-ink">github.com/miraistack</span>
+                                </span>
+                                <ArrowRight size={18} className="text-ink-muted transition-transform duration-300 group-hover:translate-x-1 group-hover:text-ink" />
+                            </a>
+                        </div>
                     </Reveal>
                 </div>
+
+                {/* Right: form */}
+                <Reveal delay={0.1}>
+                    <form
+                        onSubmit={handleSubmit}
+                        className="flex flex-col gap-5 rounded-[28px] border border-white/[0.07] bg-white/[0.03] p-6 sm:p-10"
+                    >
+                        <input
+                            type="text"
+                            name="companyWebsite"
+                            className="hidden"
+                            aria-hidden="true"
+                            tabIndex={-1}
+                            autoComplete="off"
+                        />
+
+                        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                            <div className="flex flex-col gap-2">
+                                <label htmlFor="name" className={label}>Full name</label>
+                                <input type="text" id="name" name="name" required placeholder="Kristan Kraak" className={field} />
+                            </div>
+                            <div className="flex flex-col gap-2">
+                                <label htmlFor="company" className={label}>Company</label>
+                                <input type="text" id="company" name="company" placeholder="Acme Corp" className={field} />
+                            </div>
+                        </div>
+
+                        <div className="flex flex-col gap-2">
+                            <label htmlFor="email" className={label}>Work email</label>
+                            <input type="email" id="email" name="email" required placeholder="kristan@company.com" className={field} />
+                        </div>
+
+                        <div className="flex flex-col gap-2">
+                            <label htmlFor="project" className={label}>Project details</label>
+                            <textarea
+                                id="project"
+                                name="project"
+                                rows={5}
+                                required
+                                minLength={10}
+                                placeholder="Your goals, timeline or tech stack..."
+                                data-lenis-prevent
+                                className={`${field} resize-none custom-scrollbar`}
+                            />
+                        </div>
+
+                        <AnimatePresence initial={false}>
+                            {status !== "idle" && (
+                                <motion.div
+                                    key={status}
+                                    role="status"
+                                    initial={{ opacity: 0, transform: "translateY(8px)" }}
+                                    animate={{ opacity: 1, transform: "translateY(0px)" }}
+                                    exit={{ opacity: 0, transform: "translateY(8px)", transition: { duration: 0.15, ease: EASE_OUT } }}
+                                    transition={{ duration: 0.2, ease: EASE_OUT }}
+                                    className={`rounded-2xl border p-4 ${
+                                        status === "success"
+                                            ? "border-emerald-400/20 bg-emerald-400/10 text-emerald-300"
+                                            : "border-red-400/20 bg-red-400/10 text-red-300"
+                                    }`}
+                                >
+                                    <p className="text-sm leading-relaxed">
+                                        {status === "success"
+                                            ? "Message sent. We’ll get back to you shortly."
+                                            : errorMessage}
+                                    </p>
+                                </motion.div>
+                            )}
+                        </AnimatePresence>
+
+                        <button
+                            type="submit"
+                            disabled={isSubmitting}
+                            className="group mt-2 flex w-full items-center justify-center gap-2 rounded-full bg-ink py-4 text-[15px] font-medium text-black hover:bg-white active:scale-[0.98] transition-[background-color,transform,opacity] duration-200 disabled:opacity-60"
+                        >
+                            {isSubmitting ? "Sending..." : "Send inquiry"}
+                            {!isSubmitting && (
+                                <ArrowRight size={18} className="transition-transform duration-300 group-hover:translate-x-1" />
+                            )}
+                        </button>
+                    </form>
+                </Reveal>
             </div>
         </section>
     );

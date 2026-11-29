@@ -8,13 +8,11 @@ export const size = {
     width: 300,
     height: 300,
 };
-export const contentType = 'image/jpeg';
+export const contentType = 'image/png';
 
 export default async function Icon() {
-    const logoPath = path.join(process.cwd(), 'public', 'logo.jpg');
-    const logoData = fs.readFileSync(logoPath);
-    const base64 = logoData.toString('base64');
-    const src = `data:image/jpeg;base64,${base64}`;
+    const logoPath = path.join(process.cwd(), 'public', 'brand', 'logo-mark-transparent.png');
+    const src = `data:image/png;base64,${fs.readFileSync(logoPath).toString('base64')}`;
 
     return new ImageResponse(
         (
@@ -25,12 +23,11 @@ export default async function Icon() {
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    borderRadius: '64px', // Nice rounded corners for a 300x300 canvas
-                    overflow: 'hidden',
-                    backgroundColor: '#070a0d',
+                    borderRadius: '64px',
+                    backgroundColor: '#0f1011',
                 }}
             >
-                <img src={src} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                <img src={src} width={330} height={330} />
             </div>
         ),
         { ...size }
