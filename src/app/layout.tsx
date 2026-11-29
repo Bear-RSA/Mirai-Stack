@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Inter, Newsreader, Roboto_Mono } from "next/font/google";
+import { Inter, Roboto_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -11,11 +12,15 @@ const inter = Inter({
     subsets: ["latin"],
 });
 
-const newsreader = Newsreader({
+// Self-hosted: Turbopack can't fetch Newsreader's variable files from Google
+// (their URLs carry a query string), which fails the Vercel build.
+const newsreader = localFont({
     variable: "--font-newsreader",
-    subsets: ["latin"],
-    style: ["normal", "italic"],
-    weight: ["300", "400"],
+    display: "swap",
+    src: [
+        { path: "./fonts/Newsreader-Variable.woff2", weight: "200 800", style: "normal" },
+        { path: "./fonts/Newsreader-Italic-Variable.woff2", weight: "200 800", style: "italic" },
+    ],
 });
 
 const robotoMono = Roboto_Mono({
