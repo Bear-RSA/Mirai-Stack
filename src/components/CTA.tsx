@@ -1,45 +1,32 @@
 "use client";
 
-import { motion } from "framer-motion";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-
-import { reveal, revealTransition } from "@/lib/motion";
-import { RevealGroup, RevealItem } from "./Reveal";
+import SplitReveal from "./SplitReveal";
+import Reveal from "./Reveal";
+import PillButton from "./Button";
 
 export default function CTA() {
     return (
-        <section className="py-20 sm:py-32 px-4 sm:px-6 bg-brand-dark text-white selection:bg-brand-cyan selection:text-brand-dark overflow-hidden relative border-t border-brand-border">
-            <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.03] pointer-events-none" />
-            <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-brand-blue/20 blur-[120px] rounded-t-full pointer-events-none" />
-
-            <RevealGroup stagger={0.1} className="max-w-4xl mx-auto text-center relative z-10">
-                <motion.h2
-                    variants={reveal}
-                    transition={revealTransition}
-                    className="text-4xl sm:text-5xl md:text-8xl font-bold tracking-tighter mb-6 sm:mb-8 text-balance"
-                >
-                    Have an idea <br /> worth building?
-                </motion.h2>
-
-                <motion.p
-                    variants={reveal}
-                    transition={revealTransition}
-                    className="text-lg sm:text-xl md:text-2xl text-neutral-400 max-w-2xl mx-auto mb-10 sm:mb-14 px-2 sm:px-0"
-                >
-                    Let’s design and engineer the platform that brings it to life.
-                </motion.p>
-
-                <RevealItem>
-                    <Link
-                        href="/#contact"
-                        className="inline-flex items-center gap-2 sm:gap-3 px-8 sm:px-12 py-4 sm:py-6 bg-brand-cyan text-brand-dark hover:bg-white hover:text-black font-bold text-base sm:text-lg rounded-full hover:scale-[1.03] active:scale-[0.98] transition-[transform,background-color,color,box-shadow] duration-150 group shadow-[0_0_30px_rgba(68,207,213,0.3)] hover:shadow-[0_0_50px_rgba(255,255,255,0.5)]"
-                    >
-                        Start a Project
-                        <ArrowRight size={24} className="group-hover:translate-x-1 transition-transform" />
-                    </Link>
-                </RevealItem>
-            </RevealGroup>
+        <section className="w-full px-5 sm:px-8 py-10 sm:py-16">
+            <div className="relative mx-auto max-w-[1280px] overflow-hidden rounded-[32px] border border-white/[0.07] bg-white/[0.03] px-6 py-24 sm:py-32 text-center">
+                <div
+                    aria-hidden
+                    className="pointer-events-none absolute inset-x-0 bottom-[-40%] mx-auto h-[500px] w-[900px] max-w-full rounded-full blur-[120px]"
+                    style={{ background: "radial-gradient(closest-side, rgba(127,227,232,0.18), rgba(143,184,255,0.08), transparent)" }}
+                />
+                <div className="relative">
+                    <SplitReveal
+                        italicWords={2}
+                        text="Have an idea worth building?"
+                        className="display mx-auto max-w-4xl text-[48px] sm:text-[80px] lg:text-[104px] text-ink mb-8"
+                    />
+                    <Reveal delay={0.3}>
+                        <p className="mx-auto max-w-xl text-[17px] sm:text-[19px] text-ink-muted mb-10">
+                            Let&apos;s design and engineer the platform that brings it to life.
+                        </p>
+                        <PillButton href="/#contact">Start a project</PillButton>
+                    </Reveal>
+                </div>
+            </div>
         </section>
     );
 }

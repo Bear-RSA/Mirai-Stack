@@ -1,90 +1,132 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
+import { useRef } from "react";
 import Link from "next/link";
+import { motion, useScroll, useTransform, useReducedMotion, type MotionValue } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
 
-import { projects, categoryLabels } from "@/data/projects";
-import TiltCard from "./TiltCard";
-import Reveal, { RevealGroup, RevealItem } from "./Reveal";
+import { projects, categoryLabels, type Project } from "@/data/projects";
+import SplitReveal from "./SplitReveal";
+import Reveal from "./Reveal";
+import PillButton from "./Button";
+import WorkShot from "./WorkShot";
 
-const featuredProjects = projects.filter((p) => p.status === "Live").slice(0, 2);
+const FEATURED = ["orbitos", "ember-no-18", "perspective-visuals", "fitsocial-waitlist", "luma-atelier"];
+const featured = FEATURED.map((s) => projects.find((p) => p.slug === s)).filter(
+    (p): p is Project => !!p && !!p.image
+);
+
+/** One card in the sticky stack. Shrinks and dims as later cards slide over it. */
+function StackCard({
+    p,
+    i,
+    total,
+    progress,
+}: {
+    p: Project;
+    i: number;
+    total: number;
+    progress: MotionValue<number>;
+}) {
+    const reduce = useReducedMotion();
+    const start = i / total;
+    const scale = useTransform(progress, [start, 1], [1, reduce ? 1 : 1 - (total - 1 - i) * 0.045]);
+    const dim = useTransform(progress, [start, Math.min(1, start + 1 / total)], [0, i === total - 1 ? 0 : 0.55]);
+
+    return (
+        <div className="sticky top-0 flex h-[86vh] items-start justify-center pt-[12vh]">
+            <motion.div
+                style={{ scale, top: i * 22 }}
+                className="relative w-full origin-top will-change-transform"
+            >
+                <Link
+                    href={p.href || `/projects/${p.slug}`}
+                    target={p.href ? "_blank" : undefined}
+                    rel={p.href ? "noopener noreferrer" : undefined}
+                    className="group relative block h-[64vh] min-h-[420px] max-h-[680px] w-full overflow-hidden rounded-[28px] border border-white/[0.09] bg-[#141516]"
+                >
+                    <WorkShot
+                        src={p.image!}
+                        alt={`${p.name} homepage`}
+                        sizes="(min-width: 1280px) 1280px, 100vw"
+                        priority={i === 0}
+                        className="scale-[1.02] group-hover:scale-100"
+                    />
+
+                    {/* Legibility: dark from the bottom, light vignette on top */}
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0f1011] from-10% via-[#0f1011]/75 via-45% to-[#0f1011]/0" />
+                    <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/40 to-transparent" />
+
+                    {/* Dims as the next card covers this one */}
+                    <motion.div style={{ opacity: dim }} className="pointer-events-none absolute inset-0 bg-[#0f1011]" />
+
+                    {/* Top row */}
+                    <div className="absolute inset-x-0 top-0 flex items-start justify-between p-6 sm:p-9">
+                        <span className="rounded-full bg-black/45 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-white/80 backdrop-blur-md">
+                            {categoryLabels[p.category]} · {p.year}
+                        </span>
+                        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white/10 text-ink backdrop-blur-md transition-[background-color,color,transform] duration-500 ease-out group-hover:rotate-45 group-hover:bg-ink group-hover:text-black">
+                            <ArrowUpRight size={19} />
+                        </span>
+                    </div>
+
+                    {/* Bottom content */}
+                    <div className="absolute inset-x-0 bottom-0 flex flex-col gap-6 p-6 sm:p-10 md:flex-row md:items-end md:justify-between">
+                        <div className="max-w-xl">
+                            <p className="eyebrow mb-4 text-white/60">
+                                {String(i + 1).padStart(2, "0")} / {String(total).padStart(2, "0")} · {p.type}
+                            </p>
+                            <h3 className="display text-[44px] sm:text-[64px] lg:text-[76px] text-ink transition-transform duration-700 ease-out group-hover:-translate-y-1.5">
+                                {p.name}
+                            </h3>
+                        </div>
+                        <ul className="flex flex-wrap gap-2 md:justify-end md:max-w-[320px]">
+                            {p.stack.map((t) => (
+                                <li
+                                    key={t}
+                                    className="rounded-full bg-white/10 px-3 py-1 text-[12px] text-white/80 backdrop-blur-md"
+                                >
+                                    {t}
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                </Link>
+            </motion.div>
+        </div>
+    );
+}
 
 export default function Projects() {
+    const stackRef = useRef<HTMLDivElement>(null);
+    const { scrollYProgress } = useScroll({ target: stackRef, offset: ["start start", "end end"] });
+
     return (
-        <section id="projects" className="py-20 sm:py-32 px-4 sm:px-6 bg-brand-dark border-t border-brand-border text-white relative perspective-[1000px]">
-            <div className="absolute top-1/4 left-0 w-[500px] h-[500px] bg-brand-blue/10 blur-[120px] rounded-full pointer-events-none" />
-            <div className="max-w-7xl mx-auto relative z-10">
-                <Reveal className="flex flex-col items-center text-center justify-between mb-12 sm:mb-20 gap-6 sm:gap-8">
-                    <div className="max-w-3xl flex flex-col items-center">
-                        <h2 className="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tight mb-4 sm:mb-6">Selected Projects</h2>
-                        <p className="text-neutral-400 text-lg md:text-xl">
-                            A collection of digital platforms we&apos;ve built, focusing on performance, design, and reliable infrastructure.
-                        </p>
+        <section id="projects" className="w-full pt-24 sm:pt-36 pb-16 px-5 sm:px-8">
+            <div className="mx-auto max-w-[1280px]">
+                <div className="mb-4 sm:mb-8 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+                    <div className="max-w-2xl">
+                        <Reveal>
+                            <p className="eyebrow mb-6">Selected work</p>
+                        </Reveal>
+                        <SplitReveal
+                            italicWords={1}
+                            text="Live products, shipped and running."
+                            className="display text-[44px] sm:text-[64px] lg:text-[80px] text-ink"
+                        />
                     </div>
-                    <Link
-                        href="/projects"
-                        className="text-base font-medium text-brand-cyan hover:text-white transition-colors flex items-center gap-2 pb-2 border-b border-brand-cyan hover:border-white w-max"
-                    >
-                        View all work <ArrowUpRight size={18} />
-                    </Link>
-                </Reveal>
+                    <Reveal delay={0.2}>
+                        <PillButton href="/projects" variant="ghost">
+                            View all work
+                        </PillButton>
+                    </Reveal>
+                </div>
 
-                <RevealGroup className="grid grid-cols-1 md:grid-cols-2 gap-10 perspective-[1000px]">
-                    {featuredProjects.map((project) => (
-                        <RevealItem
-                            key={project.slug}
-                            style={{ perspective: 1000 }}
-                            className="flex flex-col h-full"
-                        >
-                            <Link 
-                                href={project.href || `/projects/${project.slug}`} 
-                                target={project.href ? "_blank" : undefined}
-                                rel={project.href ? "noopener noreferrer" : undefined}
-                                className="flex flex-col h-full"
-                            >
-                                <TiltCard
-                                    className="group relative flex flex-col justify-between p-7 sm:p-10 h-full w-full rounded-[1.5rem] sm:rounded-[2.5rem] bg-brand-surface border border-brand-border hover:border-brand-blue/50 overflow-hidden shadow-2xl shadow-black/60 hover:shadow-brand-blue/20 transition-colors"
-                                >
-                                    <div className={`absolute top-0 right-0 w-96 h-96 rounded-full blur-[90px] -translate-y-1/2 translate-x-1/2 opacity-30 transition-[opacity,transform] duration-700 group-hover:opacity-80 group-hover:scale-125 ${project.color}`} />
-
-                                    <div className="relative z-10">
-                                        <div className="flex items-center gap-3 mb-4">
-                                            <span className="px-3 py-1 text-xs font-semibold uppercase tracking-wider bg-brand-surface-2 border border-brand-border text-neutral-400 rounded-full">
-                                                {categoryLabels[project.category]}
-                                            </span>
-                                        </div>
-                                        <div className="flex items-center justify-between mb-2 flex-wrap gap-4">
-                                            <h3 className="text-3xl font-semibold tracking-tight flex items-center gap-2">
-                                                {project.name}
-                                                {project.href && <ArrowUpRight size={20} className="text-neutral-500 group-hover:text-brand-cyan transition-colors" />}
-                                            </h3>
-                                            <div
-                                                className="w-14 h-14 rounded-full bg-brand-surface-2 border border-brand-border flex items-center justify-center text-neutral-400 group-hover:bg-brand-cyan group-hover:text-brand-dark group-hover:border-brand-cyan transition-[transform,background-color,color,border-color] duration-300 group-hover:rotate-45 shadow-sm shrink-0"
-                                            >
-                                                <ArrowUpRight size={26} />
-                                            </div>
-                                        </div>
-                                        <p className="text-neutral-500 font-medium mb-6">{project.type}</p>
-                                        <p className="text-neutral-400 leading-relaxed max-w-md text-base sm:text-lg min-h-[80px] sm:min-h-[100px]">
-                                            {project.description}
-                                        </p>
-                                    </div>
-
-                                    <div className="relative z-10 flex flex-wrap gap-3 mt-12">
-                                        {project.stack.map((tech) => (
-                                            <span
-                                                key={tech}
-                                                className="px-4 py-2 text-sm font-medium bg-brand-surface-2/90 backdrop-blur-md border border-brand-border text-neutral-300 rounded-full"
-                                            >
-                                                {tech}
-                                            </span>
-                                        ))}
-                                    </div>
-                                </TiltCard>
-                            </Link>
-                        </RevealItem>
+                <div ref={stackRef} className="relative">
+                    {featured.map((p, i) => (
+                        <StackCard key={p.slug} p={p} i={i} total={featured.length} progress={scrollYProgress} />
                     ))}
-                </RevealGroup>
+                </div>
             </div>
         </section>
     );

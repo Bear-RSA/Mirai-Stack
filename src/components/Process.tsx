@@ -1,85 +1,103 @@
 "use client";
 
-import TiltCard from "./TiltCard";
-import Reveal, { RevealGroup, RevealItem } from "./Reveal";
+import { useRef } from "react";
+import { motion, useScroll, useSpring, useInView } from "framer-motion";
+
+import { EASE_OUT } from "@/lib/motion";
+import SplitReveal from "./SplitReveal";
+import Reveal from "./Reveal";
 
 const steps = [
     {
-        number: "01",
         title: "Discovery",
-        subtitle: "Define the Problem",
-        description: "We analyze business objectives, user needs, and product goals to clearly define the problem and establish the strategic direction for the platform.",
+        subtitle: "Define the problem",
+        description:
+            "We study your objectives, users and goals to define the real problem and set the direction for the platform.",
     },
     {
-        number: "02",
         title: "Architecture",
-        subtitle: "Design the System",
-        description: "We design scalable system architecture, infrastructure, and data models that ensure the platform performs reliably as it grows.",
+        subtitle: "Design the system",
+        description:
+            "We design the architecture, infrastructure and data models so the platform stays reliable as it grows.",
     },
     {
-        number: "03",
         title: "Design",
-        subtitle: "Shape the Experience",
-        description: "We create modern, intuitive user interfaces focused on clarity, usability, and seamless interaction across devices.",
+        subtitle: "Shape the experience",
+        description: "We create clear, intuitive interfaces that feel effortless on every device.",
     },
     {
-        number: "04",
         title: "Development",
-        subtitle: "Engineer the Platform",
-        description: "We build high-performance applications using modern frameworks, clean code practices, and scalable engineering principles.",
+        subtitle: "Engineer the platform",
+        description: "We build fast applications with modern frameworks, clean code and sound engineering principles.",
     },
     {
-        number: "05",
         title: "Deployment",
-        subtitle: "Launch with Reliability",
-        description: "We deploy production-ready systems using secure cloud infrastructure, automated pipelines, and robust monitoring.",
+        subtitle: "Launch with confidence",
+        description: "We ship to secure cloud infrastructure with automated pipelines and monitoring from day one.",
     },
     {
-        number: "06",
         title: "Scale",
-        subtitle: "Grow and Optimize",
-        description: "We continuously improve performance, expand platform capabilities, and support long-term product evolution as usage grows.",
+        subtitle: "Grow and optimise",
+        description: "We keep improving performance and adding capability as your usage grows.",
     },
 ];
 
-export default function Process() {
+function Step({ step, index }: { step: (typeof steps)[number]; index: number }) {
+    const ref = useRef<HTMLLIElement>(null);
+    // "Active" while the step sits in the middle band of the viewport.
+    const active = useInView(ref, { margin: "-45% 0px -45% 0px" });
+
     return (
-        <section id="process" className="py-20 sm:py-32 px-4 sm:px-6 bg-brand-dark border-t border-brand-border text-white relative perspective-[1000px]">
-            <div className="max-w-7xl mx-auto">
-                <Reveal className="mb-12 sm:mb-20 flex flex-col items-center text-center max-w-4xl mx-auto">
-                    <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-4 sm:mb-6">Our process turns ideas into reliable, scalable digital platforms.</h2>
-                    <p className="text-neutral-400 text-lg md:text-xl max-w-2xl">
-                        A refined engineering process designed for speed, scale, and reliability.
-                    </p>
-                </Reveal>
+        <li ref={ref} className="relative border-t border-white/[0.07] py-10 sm:py-14">
+            <motion.div
+                animate={{ opacity: active ? 1 : 0.35 }}
+                transition={{ duration: 0.5, ease: EASE_OUT }}
+                className="grid grid-cols-[64px_1fr] sm:grid-cols-[96px_1fr] gap-4"
+            >
+                <span className="font-mono text-sm text-ink-muted pt-3">{String(index + 1).padStart(2, "0")}</span>
+                <div>
+                    <h3 className="display text-[40px] sm:text-[56px] text-ink mb-2">{step.title}</h3>
+                    <p className="eyebrow mb-4">{step.subtitle}</p>
+                    <p className="max-w-md text-[16px] leading-relaxed text-ink-muted">{step.description}</p>
+                </div>
+            </motion.div>
+        </li>
+    );
+}
 
-                <RevealGroup stagger={0.06} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 perspective-[1000px]">
-                    {steps.map((step) => (
-                        <RevealItem
-                            key={step.number}
-                            style={{ perspective: 1000 }}
-                            className="flex flex-col h-full"
-                        >
-                            <TiltCard
-                                className="group relative p-7 sm:p-10 h-full w-full rounded-[1.5rem] sm:rounded-[2rem] bg-brand-surface border border-brand-border hover:border-brand-cyan/40 shadow-xl shadow-black/40 overflow-hidden transition-colors"
-                            >
-                                <div className="absolute top-0 right-0 w-32 h-32 bg-brand-cyan/5 rounded-full blur-[40px] pointer-events-none group-hover:bg-brand-cyan/10 transition-colors duration-500 translate-x-8 -translate-y-8" />
+export default function Process() {
+    const listRef = useRef<HTMLOListElement>(null);
+    const { scrollYProgress } = useScroll({ target: listRef, offset: ["start 60%", "end 60%"] });
+    const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.4 });
 
-                                <span className="absolute top-8 right-8 text-brand-surface-2 font-mono text-5xl font-bold opacity-50 group-hover:text-brand-border transition-colors duration-500 pointer-events-none z-0">
-                                    {step.number}
-                                </span>
+    return (
+        <section id="process" className="w-full py-24 sm:py-36 px-5 sm:px-8">
+            <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
+                {/* Sticky heading column */}
+                <div className="lg:sticky lg:top-32 lg:self-start">
+                    <Reveal>
+                        <p className="eyebrow mb-6">How we work</p>
+                    </Reveal>
+                    <SplitReveal
+                        italicWords={1}
+                        text="From idea to scale, in six steps."
+                        className="display text-[44px] sm:text-[64px] lg:text-[76px] text-ink mb-8"
+                    />
+                    <Reveal delay={0.2}>
+                        <p className="max-w-sm text-[17px] leading-relaxed text-ink-muted mb-10">
+                            A refined process built for speed, scale and reliability.
+                        </p>
+                        <div className="hidden lg:block h-px w-full max-w-sm bg-white/10 overflow-hidden">
+                            <motion.div style={{ scaleX: progress }} className="h-full w-full origin-left bg-ink" />
+                        </div>
+                    </Reveal>
+                </div>
 
-                                <div className="relative z-10 pt-2 h-full flex flex-col">
-                                    <h3 className="text-2xl font-bold mb-2 tracking-tight text-white group-hover:text-brand-cyan transition-colors">{step.title}</h3>
-                                    <p className="text-brand-cyan font-semibold text-sm mb-4 uppercase tracking-wider">{step.subtitle}</p>
-                                    <p className="text-neutral-400 leading-relaxed text-base font-normal">
-                                        {step.description}
-                                    </p>
-                                </div>
-                            </TiltCard>
-                        </RevealItem>
+                <ol ref={listRef}>
+                    {steps.map((s, i) => (
+                        <Step key={s.title} step={s} index={i} />
                     ))}
-                </RevealGroup>
+                </ol>
             </div>
         </section>
     );

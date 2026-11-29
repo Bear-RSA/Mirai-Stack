@@ -11,12 +11,15 @@ export interface Project {
     color: string;
     year: string;
     status: 'Live' | 'In Development' | 'Coming Soon';
+    /** Homepage screenshot (1440 wide, up to 2700 tall) in /public/work */
+    image?: string;
 }
 
 export const projects: Project[] = [
     {
         name: "FitSocial Waitlist",
         slug: "fitsocial-waitlist",
+        image: "/work/fitsocial-waitlist.jpg",
         category: "website",
         href: "https://www.fitsocial.co.za/",
         type: "Beta Waitlist Landing Page",
@@ -29,6 +32,7 @@ export const projects: Project[] = [
     {
         name: "Perspective Visuals",
         slug: "perspective-visuals",
+        image: "/work/perspective-visuals.jpg",
         category: "website",
         href: "https://www.perspectivevisuals.co.za/",
         type: "Media Studio",
@@ -41,6 +45,7 @@ export const projects: Project[] = [
     {
         name: "Sithelo NPO",
         slug: "sithelo-npo",
+        image: "/work/sithelo-npo.jpg",
         category: "website",
         href: "https://www.sithelonpo.co.za/",
         type: "Non-Profit Organization",
@@ -53,12 +58,26 @@ export const projects: Project[] = [
     {
         name: "OrbitOS",
         slug: "orbitos",
+        image: "/work/orbitos.jpg",
         category: "saas",
         href: "https://www.orbit-os.co.za/",
         type: "Workspace & Ops Console",
         description: "OrbitOS is a Next.js 15 + Firebase SaaS — a workspace/ops console for small digital studios and agencies, priced in rand and sold to South African teams.",
         stack: ["Next.js 15", "Firebase", "TypeScript", "Tailwind CSS"],
         color: "bg-brand-cyan/20",
+        year: "2025",
+        status: "Live",
+    },
+    {
+        name: "The Giggling Cult",
+        slug: "the-giggling-cult",
+        image: "/work/the-giggling-cult.jpg",
+        category: "website",
+        href: "https://www.thegigglingcult.co.za/",
+        type: "Comedy Events & Media Platform",
+        description: "South Africa's home of stand-up comedy: a live show calendar, comedian profiles and comedy news, covering Gauteng, the Western Cape, KwaZulu-Natal and the Eastern Cape.",
+        stack: ["Next.js", "Tailwind CSS"],
+        color: "bg-amber-500/20",
         year: "2025",
         status: "Live",
     },
@@ -142,6 +161,7 @@ export const projects: Project[] = [
     {
         name: "NightSwitch",
         slug: "nightswitch",
+        image: "/work/nightswitch.jpg",
         category: "website",
         href: "https://night-switch.vercel.app/",
         type: "Automated Lead-Capture Tool",
@@ -154,6 +174,7 @@ export const projects: Project[] = [
     {
         name: "Luma Atelier",
         slug: "luma-atelier",
+        image: "/work/luma-atelier.jpg",
         category: "website",
         href: "https://luma-atelier.vercel.app/",
         type: "Soft Luxury Wellness Studio",
@@ -166,6 +187,7 @@ export const projects: Project[] = [
     {
         name: "Ember No. 18",
         slug: "ember-no-18",
+        image: "/work/ember-no-18.jpg",
         category: "website",
         href: "https://ember-number18.vercel.app/",
         type: "Open-fire Restaurant",
@@ -178,6 +200,7 @@ export const projects: Project[] = [
     {
         name: "BoltWork",
         slug: "boltwork",
+        image: "/work/boltwork.jpg",
         category: "website",
         href: "https://bolt-works.vercel.app/",
         type: "Field-Service Platform",
@@ -190,6 +213,7 @@ export const projects: Project[] = [
     {
         name: "Kanso House",
         slug: "kanso-house",
+        image: "/work/kanso-house.jpg",
         category: "website",
         href: "https://kanso-house.vercel.app/",
         type: "Premium Furniture eCommerce",

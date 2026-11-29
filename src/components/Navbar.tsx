@@ -1,118 +1,141 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
-import TiltCard from "./TiltCard";
+import { motion, AnimatePresence, useMotionValueEvent, useScroll } from "framer-motion";
+
 import { EASE_OUT } from "@/lib/motion";
 
+const navLinks = [
+    { name: "Services", href: "/#services" },
+    { name: "Work", href: "/#projects" },
+    { name: "Process", href: "/#process" },
+    { name: "About", href: "/#about" },
+];
+
 export default function Navbar() {
-    const [isScrolled, setIsScrolled] = useState(false);
-    const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+    const { scrollY } = useScroll();
+    const [scrolled, setScrolled] = useState(false);
+    const [hidden, setHidden] = useState(false);
+    const [open, setOpen] = useState(false);
 
-    useEffect(() => {
-        const handleScroll = () => {
-            setIsScrolled(window.scrollY > 20);
-        };
-        window.addEventListener("scroll", handleScroll);
-        return () => window.removeEventListener("scroll", handleScroll);
-    }, []);
-
-    const navLinks = [
-        { name: "Services", href: "/#services" },
-        { name: "Projects", href: "/#projects" },
-        { name: "Process", href: "/#process" },
-        { name: "About", href: "/#about" },
-    ];
+    // Hide while scrolling down, reveal on any scroll up.
+    useMotionValueEvent(scrollY, "change", (y) => {
+        const prev = scrollY.getPrevious() ?? 0;
+        setScrolled(y > 24);
+        setHidden(y > 240 && y > prev && !open);
+    });
 
     return (
-        <header
-            className={`fixed top-0 w-full z-50 transition-[background-color,border-color,backdrop-filter] duration-300 ${isScrolled
-                ? "bg-brand-dark/80 backdrop-blur-md border-b border-brand-border"
-                : "bg-transparent"
-                }`}
+        <motion.header
+            animate={{ y: hidden ? "-110%" : "0%" }}
+            transition={{ duration: 0.4, ease: EASE_OUT }}
+            className="fixed inset-x-0 top-0 z-50"
         >
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
-                <TiltCard className="perspective-[800px] shrink-0 inline-block">
-                    <Link href="/" className="text-base sm:text-xl font-bold tracking-tight text-white flex items-center gap-2 sm:gap-3 group w-full h-full min-w-0">
-                        <div className="h-7 sm:h-8 relative flex items-center justify-center rounded-md overflow-hidden border border-brand-cyan/20 shadow-[0_0_15px_rgba(68,207,213,0.3)] group-hover:shadow-[0_0_25px_rgba(68,207,213,0.5)] transition-shadow shrink-0">
-                            <Image
-                                src="/bimi-logo.svg"
-                                alt="Mirai Stack Logo"
-                                width={160}
-                                height={40}
-                                className="h-full w-auto object-contain"
-                                priority
-                            />
-                        </div>
-                        <span className="truncate">Mirai Stack</span>
+            <div
+                className={`transition-[background-color,border-color,backdrop-filter] duration-300 border-b ${
+                    scrolled || open
+                        ? "bg-[#0f1011]/75 backdrop-blur-xl border-white/[0.06]"
+                        : "bg-transparent border-transparent"
+                }`}
+            >
+                <div className="mx-auto flex h-16 sm:h-[72px] max-w-[1280px] items-center justify-between px-5 sm:px-8">
+                    <Link href="/" className="flex items-center gap-2.5 text-ink" onClick={() => setOpen(false)}>
+                        <span className="relative h-7 w-7">
+                            <Image src="/brand/logo-mark-transparent.png" alt="" fill sizes="28px" className="object-contain scale-[1.35]" priority />
+                        </span>
+                        <span className="text-[17px] font-medium tracking-tight">Mirai Stack</span>
                     </Link>
-                </TiltCard>
 
-                {/* Desktop Nav */}
-                <nav className="hidden md:flex items-center gap-8">
-                    {navLinks.map((link) => (
-                        <Link
-                            key={link.name}
-                            href={link.href}
-                            className="text-sm font-medium text-neutral-400 hover:text-white transition-colors"
-                        >
-                            {link.name}
-                        </Link>
-                    ))}
-                    <TiltCard className="perspective-[800px] shrink-0 inline-block">
-                        <Link
-                            href="/#contact"
-                            className="px-6 py-2.5 text-sm font-medium bg-brand-cyan text-brand-dark rounded-full hover:bg-white hover:text-black transition-[background-color,color,box-shadow] shadow-lg hover:shadow-brand-cyan/20 block"
-                        >
-                            Contact
-                        </Link>
-                    </TiltCard>
-                </nav>
-
-                {/* Mobile Menu Toggle */}
-                <button
-                    className="md:hidden p-2.5 -mr-2 text-neutral-400 hover:text-white transition-colors rounded-xl hover:bg-brand-surface/50 min-w-[44px] min-h-[44px] flex items-center justify-center"
-                    onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                    aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
-                >
-                    {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-                </button>
-            </div>
-
-            {/* Mobile Nav */}
-            <AnimatePresence>
-                {isMobileMenuOpen && (
-                    <motion.div
-                        initial={{ opacity: 0, transform: "translateY(-8px)" }}
-                        animate={{ opacity: 1, transform: "translateY(0px)" }}
-                        exit={{ opacity: 0, transform: "translateY(-8px)", transition: { duration: 0.15, ease: EASE_OUT } }}
-                        transition={{ duration: 0.2, ease: EASE_OUT }}
-                        style={{ transformOrigin: "top" }}
-                        className="md:hidden bg-brand-surface/95 backdrop-blur-xl border-b border-brand-border px-5 py-5 flex flex-col gap-1 shadow-2xl absolute w-full"
-                    >
+                    <nav className="hidden md:flex items-center gap-9">
                         {navLinks.map((link) => (
                             <Link
                                 key={link.name}
                                 href={link.href}
-                                className="text-base font-medium text-neutral-300 hover:text-white hover:bg-brand-surface-2/50 transition-colors px-4 py-3 rounded-xl"
-                                onClick={() => setIsMobileMenuOpen(false)}
+                                className="text-[15px] text-ink-muted hover:text-ink transition-colors"
                             >
                                 {link.name}
                             </Link>
                         ))}
+                    </nav>
+
+                    <div className="hidden md:flex items-center gap-5">
+                        <Link href="/projects" className="text-[15px] text-ink-muted hover:text-ink transition-colors">
+                            All projects
+                        </Link>
                         <Link
                             href="/#contact"
-                            onClick={() => setIsMobileMenuOpen(false)}
-                            className="mt-3 w-full text-center px-4 py-3.5 text-base font-semibold bg-brand-cyan text-brand-dark rounded-xl hover:bg-white active:scale-[0.98] transition-[background-color,transform] duration-150"
+                            className="rounded-full bg-ink px-5 py-2.5 text-[14px] font-medium text-black hover:bg-white active:scale-[0.97] transition-[background-color,transform]"
                         >
-                            Contact
+                            Start a project
+                        </Link>
+                    </div>
+
+                    <button
+                        className="md:hidden -mr-2 flex h-11 w-11 items-center justify-center"
+                        onClick={() => setOpen((v) => !v)}
+                        aria-label={open ? "Close menu" : "Open menu"}
+                        aria-expanded={open}
+                    >
+                        <span className="relative block h-3 w-5">
+                            <span
+                                className={`absolute left-0 h-px w-5 bg-ink transition-transform duration-300 ${
+                                    open ? "top-1.5 rotate-45" : "top-0"
+                                }`}
+                            />
+                            <span
+                                className={`absolute left-0 h-px w-5 bg-ink transition-transform duration-300 ${
+                                    open ? "top-1.5 -rotate-45" : "top-3"
+                                }`}
+                            />
+                        </span>
+                    </button>
+                </div>
+            </div>
+
+            <AnimatePresence>
+                {open && (
+                    <motion.div
+                        initial={{ opacity: 0, clipPath: "inset(0 0 100% 0)" }}
+                        animate={{ opacity: 1, clipPath: "inset(0 0 0% 0)" }}
+                        exit={{ opacity: 0, clipPath: "inset(0 0 100% 0)" }}
+                        transition={{ duration: 0.35, ease: EASE_OUT }}
+                        className="md:hidden absolute inset-x-0 top-full h-[calc(100dvh-64px)] bg-[#0f1011] px-5 pt-6"
+                    >
+                        <motion.ul
+                            initial="hidden"
+                            animate="visible"
+                            variants={{ visible: { transition: { staggerChildren: 0.05, delayChildren: 0.08 } } }}
+                            className="flex flex-col"
+                        >
+                            {[...navLinks, { name: "All projects", href: "/projects" }].map((link) => (
+                                <motion.li
+                                    key={link.name}
+                                    variants={{ hidden: { opacity: 0, y: 16 }, visible: { opacity: 1, y: 0 } }}
+                                    transition={{ duration: 0.4, ease: EASE_OUT }}
+                                    className="border-b border-white/[0.06]"
+                                >
+                                    <Link
+                                        href={link.href}
+                                        onClick={() => setOpen(false)}
+                                        className="display block py-4 text-4xl text-ink"
+                                    >
+                                        {link.name}
+                                    </Link>
+                                </motion.li>
+                            ))}
+                        </motion.ul>
+                        <Link
+                            href="/#contact"
+                            onClick={() => setOpen(false)}
+                            className="mt-8 block rounded-full bg-ink py-4 text-center text-base font-medium text-black"
+                        >
+                            Start a project
                         </Link>
                     </motion.div>
                 )}
             </AnimatePresence>
-        </header>
+        </motion.header>
     );
 }

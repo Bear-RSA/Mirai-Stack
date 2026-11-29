@@ -1,29 +1,32 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0B0E17;
-  --foreground: #ffffff;
+  --background: #0f1011;
+  --foreground: #fafafa;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-newsreader);
+  --font-mono: var(--font-roboto-mono);
 
-  --color-brand-cyan: #44CFD5;
-  --color-brand-blue: #218ACD;
-  --color-brand-navy: #1E4E8C;
-  --color-brand-dark: #0B0E17;
-  --color-brand-surface: #121826;
-  --color-brand-surface-2: #1A2235;
-  --color-brand-border: #1E293B;
+  /* Palette: near-black canvas, soft white ink, one cool accent.
+     The brand-* names are kept so every page re-skins from here. */
+  --color-brand-cyan: #7fe3e8;
+  --color-brand-blue: #8fb8ff;
+  --color-brand-navy: #2a3550;
+  --color-brand-dark: #0f1011;
+  --color-brand-surface: #161718;
+  --color-brand-surface-2: #1d1e20;
+  --color-brand-border: #26272a;
+  --color-ink: #fafafa;
+  --color-ink-muted: #fafafa99;
+  --color-ink-faint: #fafafa5c;
 
-  --animate-scroll: scroll 30s linear infinite;
+  --animate-scroll: scroll 40s linear infinite;
 
-  /* Motion tokens. Built-in ease-out/ease-in-out are too weak for UI; these
-     override Tailwind's defaults so `ease-out` / `ease-in-out` and every
-     `transition-*` utility use the strong curves site-wide. */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --default-transition-duration: 200ms;
@@ -35,56 +38,204 @@
     transform: translateX(0);
   }
   100% {
-    transform: translateX(-33.333%);
+    transform: translateX(-50%);
   }
 }
 
 html,
 body {
-  overflow-x: hidden;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  .animate-scroll {
-    animation: none;
-  }
+  overflow-x: clip;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
-  @apply antialiased selection:bg-brand-cyan selection:text-brand-dark;
+  font-family: var(--font-inter), Arial, Helvetica, sans-serif;
+  @apply antialiased selection:bg-white selection:text-black;
 }
 
-.text-gradient {
-  @apply bg-clip-text text-transparent bg-gradient-to-r from-white via-white to-brand-cyan;
+/* Display type: light serif, tight leading, first word in italics. */
+.display {
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-weight: 300;
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+  font-optical-sizing: auto;
 }
 
-.bg-grid {
-  background-size: 40px 40px;
-  background-image: linear-gradient(to right, rgba(68, 207, 213, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(68, 207, 213, 0.04) 1px, transparent 1px);
+.display em,
+.display i {
+  font-style: italic;
+  font-weight: 300;
+}
+
+.eyebrow {
+  font-family: var(--font-roboto-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fafafa99;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.fade-x {
+  mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* ---------- Hero atmosphere ---------- */
+.aurora {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(110px);
+  will-change: transform;
+}
+.aurora-a {
+  left: -8%;
+  top: -18%;
+  width: 52vw;
+  height: 52vw;
+  max-width: 760px;
+  max-height: 760px;
+  background: radial-gradient(closest-side, rgba(127, 227, 232, 0.34), transparent);
+  animation: drift-a 22s ease-in-out infinite alternate;
+}
+.aurora-b {
+  right: -10%;
+  top: -6%;
+  width: 46vw;
+  height: 46vw;
+  max-width: 680px;
+  max-height: 680px;
+  background: radial-gradient(closest-side, rgba(143, 184, 255, 0.31), transparent);
+  animation: drift-b 26s ease-in-out infinite alternate;
+}
+.aurora-c {
+  left: 30%;
+  top: 38%;
+  width: 40vw;
+  height: 40vw;
+  max-width: 600px;
+  max-height: 600px;
+  background: radial-gradient(closest-side, rgba(167, 139, 250, 0.23), transparent);
+  animation: drift-c 30s ease-in-out infinite alternate;
+}
+@keyframes drift-a {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(14vw, 10vh, 0) scale(1.15); }
+}
+@keyframes drift-b {
+  0% { transform: translate3d(0, 0, 0) scale(1.1); }
+  100% { transform: translate3d(-16vw, 14vh, 0) scale(0.95); }
+}
+@keyframes drift-c {
+  0% { transform: translate3d(0, 0, 0) scale(0.9); }
+  100% { transform: translate3d(-10vw, -12vh, 0) scale(1.2); }
+}
+
+.hero-spot-light {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 30%), rgba(255, 255, 255, 0.07), transparent 60%);
+}
+.hero-spot:hover .hero-spot-light {
+  opacity: 1;
+}
+
+/* ---------- Cursor spotlight cards ---------- */
+.spot-card::before,
+.spot-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+/* Soft light inside the card */
+.spot-card::before {
+  background: radial-gradient(420px circle at var(--x, 50%) var(--y, 50%), rgba(255, 255, 255, 0.07), transparent 45%);
+}
+/* Brighter rim that only shows on the border */
+.spot-card::after {
+  padding: 1px;
+  background: radial-gradient(320px circle at var(--x, 50%) var(--y, 50%), rgba(255, 255, 255, 0.45), transparent 50%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.spot-card:hover::before,
+.spot-card:hover::after {
+  opacity: 1;
+}
+
+.orbit {
+  animation: spin 28s linear infinite;
+}
+.orbit-rev {
+  animation-duration: 18s;
+  animation-direction: reverse;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- Project screenshots ---------- */
+/* Pans down the page on hover, comes back up faster. */
+.work-shot {
+  transition: object-position 1.2s cubic-bezier(0.23, 1, 0.32, 1), scale 1.2s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.group:hover .work-shot {
+  transition: object-position 7s cubic-bezier(0.45, 0, 0.55, 1), scale 1.2s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-scroll,
+  .aurora,
+  .orbit {
+    animation: none;
+  }
+  .work-shot,
+  .group:hover .work-shot {
+    transition: none;
+  }
+  .group:hover .work-shot {
+    object-position: top;
+  }
 }
 
 .custom-scrollbar::-webkit-scrollbar {
   width: 6px;
 }
-
 .custom-scrollbar::-webkit-scrollbar-track {
-  background: rgba(30, 41, 59, 0.2);
-  border-radius: 10px;
+  background: transparent;
 }
-
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(68, 207, 213, 0.3);
+  background: rgba(255, 255, 255, 0.15);
   border-radius: 10px;
 }
-
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: rgba(68, 207, 213, 0.6);
+  background: rgba(255, 255, 255, 0.3);
 }
